@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>IRFAN AI MULTIVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#102746;border-bottom:1px solid #25466b}
+h1{font-size:24px;margin:0 0 8px;color:#52c8ff}
+header p{color:#b4c7dc;font-size:13px}
+main{padding:18px;max-width:850px;margin:auto}
+.status{background:#123b35;color:#70edbb;padding:12px;border-radius:10px;font-size:13px}
+h2{font-size:18px;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#122640;border:1px solid #25466b;border-radius:13px;padding:16px;min-height:105px}
+.card b{display:block;color:#52c8ff;margin-bottom:9px}
+.card small{color:#b4c7dc}
+select,textarea,input,button{width:100%;padding:13px;border-radius:9px;border:1px solid #345477;background:#102746;color:white;font-size:14px;margin-top:10px}
+button{background:#087fce;border:0;font-weight:bold}
+button:active{opacity:.7}
+#result{white-space:pre-wrap;background:#102746;padding:15px;border-radius:10px;margin-top:12px;color:#9ce4ff;min-height:55px}
+footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ IRFAN AI MULTIVERSE</h1>
+<p>One Dashboard • Multiple AI Models</p>
+</header>
+<main>
+<div class="status">● SYSTEM ONLINE — DASHBOARD READY</div>
+
+<h2>AI MASTER CONTROL</h2>
+<div class="card">
+<b>🧠 AUTO AI ROUTER</b>
+<small>Sistem memilih kategori AI berdasarkan perintahmu.</small>
+<select id="mode">
+<option value="auto">Automatic Model Selection</option>
+<option value="text">Text AI</option>
+<option value="image">Image AI</option>
+<option value="video">Video AI</option>
+<option value="motion">Motion AI</option>
+<option value="voice">Voice AI</option>
+</select>
+</div>
+
+<h2>AI STUDIO</h2>
+<div class="grid">
+<div class="card"><b>💬 TEXT AI</b><small>Prompt, ide dan storyboard</small></div>
+<div class="card"><b>🎨 IMAGE AI</b><small>Image generation</small></div>
+<div class="card"><b>🎬 VIDEO AI</b><small>Video generation</small></div>
+<div class="card"><b>🏃 MOTION AI</b><small>Character animation</small></div>
+<div class="card"><b>🎙️ VOICE AI</b><small>Voice over dan narasi</small></div>
+<div class="card"><b>✂️ EDITING AI</b><small>Video editing</small></div>
+</div>
+
+<h2>AI COMMAND CENTER</h2>
+<textarea id="prompt" rows="4" placeholder="Tulis perintah AI kamu di sini..."></textarea>
+<button onclick="routeAI()">ANALISIS PERINTAH</button>
+<div id="result">Hasil analisis akan muncul di sini.</div>
+
+<h2>PROJECT MODULES</h2>
+<div class="grid">
+<div class="card"><b>📱 UGC TIKTOK ADS</b><small>Generator konsep iklan</small></div>
+<div class="card"><b>🎞️ STORYBOARD</b><small>Scene dan visual video</small></div>
+<div class="card"><b>📚 PROMPT LIBRARY</b><small>Kumpulan prompt</small></div>
+<div class="card"><b>⚙️ SETTINGS</b><small>Pengaturan model AI</small></div>
+</div>
+</main>
+<footer>IRFAN AI MULTIVERSE © 2026</footer>
+
+<script>
+function routeAI(){
+const p=document.getElementById('prompt').value.toLowerCase();
+const mode=document.getElementById('mode').value;
+let category=mode;
+if(mode==='auto'){
+if(/video|animasi|film|scene/.test(p))category='video';
+else if(/gambar|foto|image|poster|logo/.test(p))category='image';
+else if(/gerak|motion|karakter/.test(p))category='motion';
+else if(/suara|voice|narasi|musik/.test(p))category='voice';
+else category='text';
+}
+const names={
+text:'TEXT AI',
+image:'IMAGE AI',
+video:'VIDEO AI',
+motion:'MOTION AI',
+voice:'VOICE AI'
+};
+document.getElementById('result').textContent=
+'Kategori terdeteksi: '+names[category]+
+'\n\nPerintah: '+(p||'Belum ada perintah')+
+'\n\nStatus: Router demo berhasil. Integrasi model AI akan dipasang pada tahap berikutnya.';
+}
+</script>
+</body>
+</html>
