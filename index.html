@@ -119,18 +119,6 @@ async function routeAI(){
     result.textContent = 'Gagal menghubungi Gemini: ' + error.message;
   }
 }
-const names={
-text:'TEXT AI',
-image:'IMAGE AI',
-video:'VIDEO AI',
-motion:'MOTION AI',
-voice:'VOICE AI'
-};
-document.getElementById('result').textContent=
-'Kategori terdeteksi: '+names[category]+
-'\n\nPerintah: '+(p||'Belum ada perintah')+
-'\n\nStatus: Router demo berhasil. Integrasi model AI akan dipasang pada tahap berikutnya.';
-}
 </script>
   
 <script>
