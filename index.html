@@ -75,16 +75,49 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
 <footer>IRFAN AI MULTIVERSE © 2026</footer>
 
 <script>
-function routeAI(){
-const p=document.getElementById('prompt').value.toLowerCase();
-const mode=document.getElementById('mode').value;
-let category=mode;
-if(mode==='auto'){
-if(/video|animasi|film|scene/.test(p))category='video';
-else if(/gambar|foto|image|poster|logo/.test(p))category='image';
-else if(/gerak|motion|karakter/.test(p))category='motion';
-else if(/suara|voice|narasi|musik/.test(p))category='voice';
-else category='text';
+async function routeAI(){
+  const rawPrompt = document.getElementById('prompt').value.trim();
+  const p = rawPrompt.toLowerCase();
+  const mode = document.getElementById('mode').value;
+
+  const result = document.getElementById('result');
+
+  if (!rawPrompt) {
+    result.textContent = 'Silakan masukkan perintah terlebih dahulu.';
+    return;
+  }
+
+  let category = mode;
+
+  if (mode === 'auto') {
+    if (/video|animasi|film|scene/.test(p)) category = 'video';
+    else if (/gambar|foto|image|poster|logo/.test(p)) category = 'image';
+    else if (/gerak|motion|karakter/.test(p)) category = 'motion';
+    else if (/suara|voice|narasi|musik/.test(p)) category = 'voice';
+    else category = 'text';
+  }
+
+  const names = {
+    text: 'TEXT AI',
+    image: 'IMAGE AI',
+    video: 'VIDEO AI',
+    motion: 'MOTION AI',
+    voice: 'VOICE AI'
+  };
+
+  result.textContent = 'IRFAN AI sedang berpikir...';
+
+  try {
+    const answer = await askIrfanAI(rawPrompt);
+
+    result.textContent =
+      'Kategori terdeteksi: ' + (names[category] || category) +
+      '\n\nPerintah: ' + rawPrompt +
+      '\n\nJawaban IRFAN AI:\n' + answer;
+
+  } catch (error) {
+    result.textContent = 'Gagal menghubungi Gemini: ' + error.message;
+  }
 }
 const names={
 text:'TEXT AI',
@@ -99,5 +132,28 @@ document.getElementById('result').textContent=
 '\n\nStatus: Router demo berhasil. Integrasi model AI akan dipasang pada tahap berikutnya.';
 }
 </script>
+  
+<script>
+const GEMINI_WORKER_URL = "https://irfan-ai-brain.irfanpasha761.workers.dev";
+
+async function askIrfanAI(prompt) {
+  const response = await fetch(GEMINI_WORKER_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ prompt })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Gemini gagal merespons");
+  }
+
+  return data.answer;
+}
+</script>
+  
 </body>
 </html>
