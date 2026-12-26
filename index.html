@@ -158,6 +158,18 @@ async function routeAI(){
   }
 
   let category = mode;
+  
+  // PENGENAL COMMAND IRFAN AI
+  if (p.startsWith('/video')) {
+    category = 'video';
+  } else if (p.startsWith('/storyboard')) {
+    category = 'storyboard';
+  } else if (p.startsWith('/ugc')) {
+    category = 'ugc';
+  } else if (p.startsWith('/image')) {
+    category = 'image';
+  }
+  
 
   if (mode === 'auto') {
     if (/video|animasi|film|scene/.test(p)) category = 'video';
@@ -178,7 +190,20 @@ async function routeAI(){
   result.textContent = 'IRFAN AI sedang berpikir...';
 
   try {
-    const answer = await askIrfanAI(rawPrompt);
+    
+const commandInstructions = {
+  video: 'Buat konsep video lengkap untuk Muse AI, dengan storyboard, gerakan kamera, narasi, dan prompt setiap adegan. Gunakan Bahasa Indonesia.',
+  storyboard: 'Buat storyboard lengkap dengan urutan adegan, durasi, visual, gerakan kamera, dan narasi. Gunakan Bahasa Indonesia.',
+  ugc: 'Buat iklan UGC TikTok dengan hook menarik, adegan, dialog, narasi, dan ajakan membeli. Gunakan Bahasa Indonesia.',
+  image: 'Buat prompt gambar AI yang detail, mencakup subjek, latar, pencahayaan, komposisi, dan gaya visual. Gunakan Bahasa Indonesia.'
+};
+
+const instruction = commandInstructions[category]
+  ? commandInstructions[category] + '\nIde pengguna: ' + rawPrompt
+  : rawPrompt;
+
+const answer = await askIrfanAI(instruction);
+
 
     result.textContent =
       'Kategori terdeteksi: ' + (names[category] || category) +
