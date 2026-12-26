@@ -36,6 +36,32 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
 <div class="status">● SYSTEM ONLINE — DASHBOARD READY</div>
 
 <h2>AI MASTER CONTROL</h2>
+  <div class="card">
+  <h3>🎨 IRFAN IMAGE AI</h3>
+  <p>Buat prompt gambar menggunakan Gemini AI.</p>
+
+  <textarea id="imagePrompt"
+    rows="4"
+    placeholder="Contoh: Buat gambar robot futuristik...">
+  </textarea>
+
+  <button onclick="generateImagePrompt()">
+    GENERATE IMAGE PROMPT
+  </button>
+
+  <textarea id="imageResult"
+    rows="7"
+    placeholder="Hasil prompt gambar akan muncul di sini...">
+  </textarea>
+
+  <button onclick="copyImagePrompt()">
+    SALIN PROMPT
+  </button>
+
+  <button onclick="openMuseAI()">
+    BUKA MUSE AI
+  </button>
+  </div>
 <div class="card">
 <b>🧠 AUTO AI ROUTER</b>
 <small>Sistem memilih kategori AI berdasarkan perintahmu.</small>
@@ -142,6 +168,58 @@ async function askIrfanAI(prompt) {
   return data.answer;
 }
 </script>
-  
+ 
+<script>
+async function generateImagePrompt() {
+  const input = document.getElementById('imagePrompt');
+  const output = document.getElementById('imageResult');
+
+  const userPrompt = input.value.trim();
+
+  if (!userPrompt) {
+    output.value = 'Masukkan ide gambar terlebih dahulu.';
+    return;
+  }
+
+  output.value = 'IRFAN AI sedang menyusun prompt gambar...';
+
+  try {
+    const answer = await askIrfanAI(
+      'Bertindaklah sebagai ahli prompt engineering gambar AI. ' +
+      'Buat satu prompt gambar yang sangat detail berdasarkan ide berikut: ' +
+      userPrompt +
+      '. Jelaskan subjek, suasana, latar, pencahayaan, komposisi, warna, ' +
+      'gaya visual, dan kualitas gambar. Berikan prompt final siap salin. ' +
+      'Gunakan bahasa Inggris untuk prompt gambar.'
+    );
+
+    output.value = answer;
+  } catch (error) {
+    output.value = 'Gagal membuat prompt: ' + error.message;
+  }
+}
+
+async function copyImagePrompt() {
+  const output = document.getElementById('imageResult');
+
+  if (!output.value.trim()) {
+    alert('Belum ada prompt untuk disalin.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    alert('Prompt berhasil disalin!');
+  } catch (error) {
+    output.select();
+    alert('Pilih dan salin teks prompt secara manual.');
+  }
+}
+
+function openMuseAI() {
+  window.open('https://muse.ai/thread/new', '_blank');
+}
+</script>
+ 
 </body>
 </html>
