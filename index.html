@@ -123,6 +123,11 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
     <option value="15 detik">15 detik</option>
     <option value="30 detik">30 detik</option>
   </select>
+    <label>Bahasa prompt Muse AI</label>
+<select id="ugcLanguage">
+  <option value="Indonesia">Bahasa Indonesia penuh</option>
+  <option value="English">Bahasa Inggris (teks dan VO tetap Indonesia)</option>
+</select>
 
   <button onclick="generateUGC()">BUAT IKLAN TIKTOK</button>
 
@@ -375,11 +380,11 @@ function openGoogleFlow() {
 
 
 
-
 async function generateUGC() {
   const produk = document.getElementById('ugcProduct').value.trim();
   const keunggulan = document.getElementById('ugcBenefit').value.trim();
   const durasi = document.getElementById('ugcDuration').value;
+  const bahasa = document.getElementById('ugcLanguage').value;
   const output = document.getElementById('ugcResult');
 
   if (!produk) {
@@ -392,63 +397,70 @@ async function generateUGC() {
     return;
   }
 
-  output.value = 'IRFAN AI sedang membuat 3 prompt video Muse AI...';
+  output.value = 'IRFAN AI sedang membuat iklan 3 klip...';
 
-  try {
-    const prompt = `
-Bertindaklah sebagai sutradara iklan UGC TikTok profesional.
+  const aturanBahasa = bahasa === 'Indonesia'
+    ? 'Seluruh prompt Muse AI wajib menggunakan Bahasa Indonesia.'
+    : 'Prompt visual Muse AI wajib menggunakan Bahasa Inggris. Namun teks layar dan voice-over wajib Bahasa Indonesia.';
+
+  const prompt = `
+Bertindak sebagai sutradara iklan UGC TikTok profesional.
 
 PRODUK: ${produk}
-KEUNGGULAN: ${keunggulan || 'Tidak disebutkan'}
-TOTAL DURASI: 15 detik.
+KEUNGGULAN YANG DIKETAHUI: ${keunggulan || 'Tidak disebutkan'}
+DURASI TOTAL: Tepat 15 detik.
 FORMAT: Vertikal 9:16, realistis, HD.
 
-Buat tepat 3 klip terpisah, masing-masing 5 detik.
+ATURAN MUTLAK:
+- Buat TEPAT 3 KLIP, tidak boleh 4 klip.
+- Setiap klip tepat 5 detik.
+- Jangan membuat adegan tambahan.
+- ${aturanBahasa}
+- Setiap prompt Muse AI harus lengkap dan siap disalin.
+- Sertakan visual, gerakan kamera, pencahayaan dan suasana.
+- Teks layar dan voice-over menggunakan Bahasa Indonesia.
+- Jangan mengarang harga, rasa, manfaat, testimoni, sertifikasi, kemasan atau stok.
+- Jangan menambahkan klaim yang tidak diberikan.
+- Jangan mengubah tampilan produk menjadi kemasan atau label rekaan.
+
+SUSUNAN WAJIB:
+
+KONSEP IKLAN:
+Satu konsep singkat.
 
 KLIP 1 (0-5 DETIK):
-Proses produksi produk.
-Berikan prompt Muse AI lengkap dan siap salin.
+Tampilkan proses produksi produk.
+Sertakan satu prompt Muse AI lengkap.
 
 KLIP 2 (5-10 DETIK):
-Tampilkan produk secara detail.
-Berikan prompt Muse AI lengkap dan siap salin.
+Tampilkan produk secara dekat dan jelas.
+Sertakan satu prompt Muse AI lengkap.
 
 KLIP 3 (10-15 DETIK):
-Tampilkan produk saat disajikan atau digunakan.
-Akhiri dengan ajakan pemesanan melalui chat.
-Berikan prompt Muse AI lengkap dan siap salin.
+Tampilkan produk saat disajikan.
+Akhiri dengan ajakan menghubungi melalui chat.
+Sertakan satu prompt Muse AI lengkap.
 
-SETIAP PROMPT WAJIB MEMUAT:
-Visual, gerakan kamera, pencahayaan, suasana,
-teks layar dan voice-over bahasa Indonesia.
+VOICE-OVER:
+Buat narasi lengkap untuk 15 detik, dibagi sesuai 3 klip.
 
-Jaga konsistensi tampilan produk di ketiga klip.
-Jangan mengarang harga, testimoni, nomor telepon,
-sertifikasi, rasa, tekstur atau manfaat produk.
-Jangan gunakan CTA keranjang kuning.
+CAPTION TIKTOK:
+Gunakan kalimat promosi yang faktual.
 
-SUSUN HASIL:
-1. KONSEP IKLAN.
-2. HOOK.
-3. KLIP 1 + PROMPT MUSE AI.
-4. KLIP 2 + PROMPT MUSE AI.
-5. KLIP 3 + PROMPT MUSE AI.
-6. VOICE-OVER LENGKAP 15 DETIK.
-7. CAPTION TIKTOK.
-8. HASHTAG.
+HASHTAG:
+Berikan hashtag yang relevan.
 
-Pastikan hanya ada 3 klip, masing-masing tepat 5 detik.
-Ketiga prompt harus terpisah dan siap disalin.
+JANGAN membuat adegan keempat, jangan mengubah durasi,
+dan jangan mengulang klip.
 `;
 
+  try {
     const hasil = await askIrfanAI(prompt);
     output.value = hasil;
-
   } catch (error) {
     output.value = 'Gagal membuat iklan: ' + error.message;
   }
 }
-
 
 
 async function copyUGC() {
