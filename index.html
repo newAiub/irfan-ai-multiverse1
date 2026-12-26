@@ -105,6 +105,33 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
   <button onclick="copyVideoPrompt()">SALIN PROMPT VIDEO</button>
   <button onclick="openGoogleFlow()">BUKA GOOGLE FLOW</button>
 </div>
+  <div class="card">
+  <h3>📱 IRFAN UGC TIKTOK ADS AI</h3>
+  <p>Buat konsep iklan TikTok produk secara otomatis.</p>
+
+  <label>Nama produk</label>
+  <textarea id="ugcProduct" rows="2"
+    placeholder="Contoh: Tempe Irfan's Tempe"></textarea>
+
+  <label>Keunggulan produk</label>
+  <textarea id="ugcBenefit" rows="3"
+    placeholder="Tuliskan keunggulan produk yang benar-benar diketahui"></textarea>
+
+  <label>Durasi iklan</label>
+  <select id="ugcDuration">
+    <option value="10 detik">10 detik</option>
+    <option value="15 detik">15 detik</option>
+    <option value="30 detik">30 detik</option>
+  </select>
+
+  <button onclick="generateUGC()">BUAT IKLAN TIKTOK</button>
+
+  <label>Hasil iklan</label>
+  <textarea id="ugcResult" rows="12"
+    placeholder="Hasil iklan akan muncul di sini..."></textarea>
+
+  <button onclick="copyUGC()">SALIN HASIL IKLAN</button>
+  </div>
 
 <div class="card">
 <b>🧠 AUTO AI ROUTER</b>
@@ -346,6 +373,54 @@ function openGoogleFlow() {
   window.open('https://labs.google/fx/tools/flow', '_blank');
 }
 
+async function generateUGC() {
+  const produk = document.getElementById('ugcProduct').value.trim();
+  const keunggulan = document.getElementById('ugcBenefit').value.trim();
+  const durasi = document.getElementById('ugcDuration').value;
+  const output = document.getElementById('ugcResult');
+
+  if (!produk) {
+    output.value = 'Masukkan nama produk terlebih dahulu.';
+    return;
+  }
+
+  output.value = 'IRFAN AI sedang membuat iklan TikTok...';
+
+  try {
+    const hasil = await askIrfanAI(
+      'Bertindaklah sebagai ahli iklan UGC TikTok Indonesia. ' +
+      'Buat konsep iklan produk ' + produk +
+      '. Keunggulan yang diberikan pengguna: ' + (keunggulan || 'Tidak disebutkan') +
+      '. Durasi: ' + durasi +
+      '. Buat hook 3 detik pertama, urutan adegan, arahan visual, ' +
+      'dialog atau voice-over Bahasa Indonesia, teks layar, CTA, caption, dan hashtag. ' +
+      'Jaga agar durasi sesuai permintaan. Jangan mengarang klaim produk, harga, ' +
+      'testimoni, atau manfaat yang tidak diberikan pengguna. ' +
+      'Hasil harus siap digunakan untuk produksi video TikTok.'
+    );
+
+    output.value = hasil;
+  } catch (error) {
+    output.value = 'Gagal membuat iklan: ' + error.message;
+  }
+}
+
+async function copyUGC() {
+  const output = document.getElementById('ugcResult');
+
+  if (!output.value.trim()) {
+    alert('Belum ada hasil iklan untuk disalin.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    alert('Hasil iklan berhasil disalin!');
+  } catch (error) {
+    output.select();
+    alert('Silakan salin teks secara manual.');
+  }
+}
 </script>
  
 </body>
