@@ -62,6 +62,50 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
     BUKA MUSE AI
   </button>
   </div>
+  
+<div class="card">
+  <h3>🎬 IRFAN AI PEMBUAT VIDEO</h3>
+  <p>Buat ide dan perintah video menggunakan kecerdasan buatan.</p>
+
+  <label>Ide video</label>
+  <textarea id="videoPrompt" rows="4"
+    placeholder="Ceritakan video yang ingin kamu buat..."></textarea>
+
+  <label>Format video</label>
+  <select id="videoFormat">
+    <option value="9:16 tegak">Tegak 9:16 (TikTok/Reels)</option>
+    <option value="16:9 mendatar">Mendatar 16:9 (YouTube)</option>
+    <option value="1:1 persegi">Persegi 1:1</option>
+  </select>
+
+  <label>Durasi video</label>
+  <select id="videoDuration">
+    <option value="10 detik">10 detik</option>
+    <option value="15 detik">15 detik</option>
+    <option value="30 detik">30 detik</option>
+  </select>
+
+  <label>Gaya video</label>
+  <select id="videoStyle">
+    <option value="Realistis">Realistis</option>
+    <option value="Sinematik">Sinematik</option>
+    <option value="Animasi 3D">Animasi 3D</option>
+    <option value="Dokumenter">Dokumenter</option>
+    <option value="Iklan UGC">Iklan UGC</option>
+  </select>
+
+  <button onclick="generateVideoPrompt()">
+    BUAT PROMPT VIDEO
+  </button>
+
+  <label>Hasil prompt video</label>
+  <textarea id="videoResult" rows="10"
+    placeholder="Hasil prompt video akan muncul di sini..."></textarea>
+
+  <button onclick="copyVideoPrompt()">SALIN PROMPT VIDEO</button>
+  <button onclick="openGoogleFlow()">BUKA GOOGLE FLOW</button>
+</div>
+
 <div class="card">
 <b>🧠 AUTO AI ROUTER</b>
 <small>Sistem memilih kategori AI berdasarkan perintahmu.</small>
@@ -219,6 +263,64 @@ async function copyImagePrompt() {
 function openMuseAI() {
   window.open('https://muse.ai/thread/new', '_blank');
 }
+  
+async function generateVideoPrompt() {
+  const input = document.getElementById('videoPrompt');
+  const output = document.getElementById('videoResult');
+
+  const ide = input.value.trim();
+  const format = document.getElementById('videoFormat').value;
+  const durasi = document.getElementById('videoDuration').value;
+  const gaya = document.getElementById('videoStyle').value;
+
+  if (!ide) {
+    output.value = 'Masukkan ide video terlebih dahulu.';
+    return;
+  }
+
+  output.value = 'IRFAN AI sedang membuat prompt video...';
+
+  try {
+    const hasil = await askIrfanAI(
+      'Bertindaklah sebagai sutradara video AI profesional. ' +
+      'Buat prompt video yang sangat detail dalam Bahasa Indonesia. ' +
+      'Ide video: ' + ide +
+      '. Format: ' + format +
+      '. Durasi total: ' + durasi +
+      '. Gaya visual: ' + gaya +
+      '. Susun adegan secara berurutan dengan pembagian waktu yang sesuai. ' +
+      'Jelaskan visual, gerakan subjek, gerakan kamera, pencahayaan, ' +
+      'narasi atau dialog, teks layar, dan suara. ' +
+      'Pastikan total durasi sesuai permintaan. Berikan prompt final siap salin.'
+    );
+
+    output.value = hasil;
+  } catch (error) {
+    output.value = 'Gagal membuat prompt: ' + error.message;
+  }
+}
+
+async function copyVideoPrompt() {
+  const output = document.getElementById('videoResult');
+
+  if (!output.value.trim()) {
+    alert('Belum ada prompt untuk disalin.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    alert('Prompt video berhasil disalin!');
+  } catch (error) {
+    output.select();
+    alert('Silakan salin teks secara manual.');
+  }
+}
+
+function openGoogleFlow() {
+  window.open('https://labs.google/fx/tools/flow', '_blank');
+}
+
 </script>
  
 </body>
