@@ -135,7 +135,19 @@ footer{text-align:center;padding:25px;color:#8098b4;font-size:12px}
   <textarea id="ugcResult" rows="12"
     placeholder="Hasil iklan akan muncul di sini..."></textarea>
 
-  <button onclick="copyUGC()">SALIN HASIL IKLAN</button>
+  <label>Prompt Muse AI - Bahasa Indonesia</label>
+<textarea id="ugcPromptID" rows="10"
+placeholder="Prompt Indonesia akan muncul di sini..."></textarea>
+<button onclick="copyUGCPrompt('ugcPromptID')">
+SALIN PROMPT INDONESIA
+</button>
+
+<label>Prompt Muse AI - English</label>
+<textarea id="ugcPromptEN" rows="10"
+placeholder="English prompts will appear here..."></textarea>
+<button onclick="copyUGCPrompt('ugcPromptEN')">
+SALIN PROMPT ENGLISH
+</button>
   </div>
 
 <div class="card">
@@ -379,13 +391,14 @@ function openGoogleFlow() {
 }
 
 
-
 async function generateUGC() {
   const produk = document.getElementById('ugcProduct').value.trim();
   const keunggulan = document.getElementById('ugcBenefit').value.trim();
   const durasi = document.getElementById('ugcDuration').value;
-  const bahasa = document.getElementById('ugcLanguage').value;
+
   const output = document.getElementById('ugcResult');
+  const promptID = document.getElementById('ugcPromptID');
+  const promptEN = document.getElementById('ugcPromptEN');
 
   if (!produk) {
     output.value = 'Masukkan nama produk terlebih dahulu.';
@@ -397,70 +410,120 @@ async function generateUGC() {
     return;
   }
 
-  output.value = 'IRFAN AI sedang membuat iklan 3 klip...';
-
-  const aturanBahasa = bahasa === 'Indonesia'
-    ? 'Seluruh prompt Muse AI wajib menggunakan Bahasa Indonesia.'
-    : 'Prompt visual Muse AI wajib menggunakan Bahasa Inggris. Namun teks layar dan voice-over wajib Bahasa Indonesia.';
+  output.value = 'IRFAN AI sedang membuat iklan...';
+  promptID.value = 'Sedang membuat prompt Indonesia...';
+  promptEN.value = 'Sedang membuat prompt English...';
 
   const prompt = `
 Bertindak sebagai sutradara iklan UGC TikTok profesional.
 
 PRODUK: ${produk}
-KEUNGGULAN YANG DIKETAHUI: ${keunggulan || 'Tidak disebutkan'}
-DURASI TOTAL: Tepat 15 detik.
+KEUNGGULAN: ${keunggulan || 'Tidak disebutkan'}
+DURASI: 15 detik.
 FORMAT: Vertikal 9:16, realistis, HD.
 
-ATURAN MUTLAK:
-- Buat TEPAT 3 KLIP, tidak boleh 4 klip.
-- Setiap klip tepat 5 detik.
-- Jangan membuat adegan tambahan.
-- ${aturanBahasa}
-- Setiap prompt Muse AI harus lengkap dan siap disalin.
-- Sertakan visual, gerakan kamera, pencahayaan dan suasana.
-- Teks layar dan voice-over menggunakan Bahasa Indonesia.
-- Jangan mengarang harga, rasa, manfaat, testimoni, sertifikasi, kemasan atau stok.
-- Jangan menambahkan klaim yang tidak diberikan.
-- Jangan mengubah tampilan produk menjadi kemasan atau label rekaan.
+BUAT DUA VERSI PROMPT SEKALIGUS.
 
-SUSUNAN WAJIB:
+VERSI 1: BAHASA INDONESIA
+Buat tepat 3 prompt Muse AI berbahasa Indonesia.
+Semua instruksi visual, kamera, pencahayaan dan suasana
+harus menggunakan Bahasa Indonesia.
 
-KONSEP IKLAN:
-Satu konsep singkat.
+VERSI 2: BAHASA INGGRIS
+Buat tepat 3 prompt Muse AI berbahasa Inggris.
+Instruksi visual, kamera, pencahayaan dan suasana
+menggunakan Bahasa Inggris.
+Teks layar dan voice-over tetap Bahasa Indonesia.
 
-KLIP 1 (0-5 DETIK):
-Tampilkan proses produksi produk.
-Sertakan satu prompt Muse AI lengkap.
+KETENTUAN KEDUA VERSI:
+- Klip 1: 0-5 detik, proses produksi.
+- Klip 2: 5-10 detik, tampilan produk.
+- Klip 3: 10-15 detik, penyajian dan ajakan chat.
+- Setiap prompt harus lengkap dan siap disalin.
+- Sertakan gerakan kamera, pencahayaan dan suasana.
+- Jangan membuat klip keempat.
+- Jangan mengarang kemasan, label atau logo.
+- Jangan mengarang harga, rasa, manfaat, stok atau testimoni.
+- Gunakan hanya keunggulan yang diberikan pengguna.
+- Jangan menambahkan klaim yang tidak terbukti.
 
-KLIP 2 (5-10 DETIK):
-Tampilkan produk secara dekat dan jelas.
-Sertakan satu prompt Muse AI lengkap.
+BUAT JUGA:
+Konsep iklan, hook, voice-over 15 detik,
+caption TikTok dan hashtag.
 
-KLIP 3 (10-15 DETIK):
-Tampilkan produk saat disajikan.
-Akhiri dengan ajakan menghubungi melalui chat.
-Sertakan satu prompt Muse AI lengkap.
+FORMAT JAWABAN WAJIB JSON MURNI.
+Jangan gunakan Markdown atau code fence.
 
-VOICE-OVER:
-Buat narasi lengkap untuk 15 detik, dibagi sesuai 3 klip.
+Gunakan struktur berikut:
+{
+  "konsep": "Konsep iklan",
+  "hook": "Hook iklan",
+  "prompts_indonesia": [
+    "Prompt klip 1 Bahasa Indonesia",
+    "Prompt klip 2 Bahasa Indonesia",
+    "Prompt klip 3 Bahasa Indonesia"
+  ],
+  "prompts_english": [
+    "English prompt clip 1",
+    "English prompt clip 2",
+    "English prompt clip 3"
+  ],
+  "voiceover": "Voice-over lengkap 15 detik",
+  "caption": "Caption TikTok",
+  "hashtags": "#hashtag1 #hashtag2"
+}
 
-CAPTION TIKTOK:
-Gunakan kalimat promosi yang faktual.
-
-HASHTAG:
-Berikan hashtag yang relevan.
-
-JANGAN membuat adegan keempat, jangan mengubah durasi,
-dan jangan mengulang klip.
+Pastikan kedua array masing-masing berisi tepat 3 prompt.
 `;
 
   try {
     const hasil = await askIrfanAI(prompt);
-    output.value = hasil;
+
+    const bersih = hasil
+      .replace(/```json/gi, '')
+      .replace(/```/g, '')
+      .trim();
+
+    const awal = bersih.indexOf('{');
+    const akhir = bersih.lastIndexOf('}');
+
+    if (awal === -1 || akhir === -1) {
+      throw new Error('Format jawaban AI bukan JSON.');
+    }
+
+    const data = JSON.parse(bersih.substring(awal, akhir + 1));
+
+    if (
+      !Array.isArray(data.prompts_indonesia) ||
+      data.prompts_indonesia.length !== 3 ||
+      !Array.isArray(data.prompts_english) ||
+      data.prompts_english.length !== 3
+    ) {
+      throw new Error('AI belum menghasilkan tepat 3 prompt untuk kedua bahasa.');
+    }
+
+    output.value =
+      'KONSEP IKLAN\n' + data.konsep +
+      '\n\nHOOK\n' + data.hook +
+      '\n\nVOICE-OVER 15 DETIK\n' + data.voiceover +
+      '\n\nCAPTION TIKTOK\n' + data.caption +
+      '\n\nHASHTAG\n' + data.hashtags;
+
+    promptID.value = data.prompts_indonesia
+      .map((p, i) => 'KLIP ' + (i + 1) + ' (5 DETIK)\n' + p)
+      .join('\n\n--------------------\n\n');
+
+    promptEN.value = data.prompts_english
+      .map((p, i) => 'CLIP ' + (i + 1) + ' (5 SECONDS)\n' + p)
+      .join('\n\n--------------------\n\n');
+
   } catch (error) {
     output.value = 'Gagal membuat iklan: ' + error.message;
+    promptID.value = '';
+    promptEN.value = '';
   }
 }
+
 
 
 async function copyUGC() {
@@ -479,6 +542,23 @@ async function copyUGC() {
     alert('Silakan salin teks secara manual.');
   }
 }
+  async function copyUGCPrompt(id) {
+  const output = document.getElementById(id);
+
+  if (!output || !output.value.trim()) {
+    alert('Prompt belum tersedia.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    alert('Prompt berhasil disalin!');
+  } catch (error) {
+    output.select();
+    alert('Silakan salin prompt secara manual.');
+  }
+  }
+  
 </script>
  
 </body>
