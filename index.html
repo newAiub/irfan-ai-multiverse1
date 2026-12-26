@@ -373,8 +373,8 @@ function openGoogleFlow() {
   window.open('https://labs.google/fx/tools/flow', '_blank');
 }
 
+
 async function generateUGC() {
-  alert('Tombol UGC berhasil ditekan!');
   const produk = document.getElementById('ugcProduct').value.trim();
   const keunggulan = document.getElementById('ugcBenefit').value.trim();
   const durasi = document.getElementById('ugcDuration').value;
@@ -385,19 +385,30 @@ async function generateUGC() {
     return;
   }
 
-  output.value = 'IRFAN AI sedang membuat iklan TikTok...';
+  output.value = 'IRFAN AI sedang membuat storyboard dan prompt video...';
 
   try {
     const hasil = await askIrfanAI(
-      'Bertindaklah sebagai ahli iklan UGC TikTok Indonesia. ' +
-      'Buat konsep iklan produk ' + produk +
-      '. Keunggulan yang diberikan pengguna: ' + (keunggulan || 'Tidak disebutkan') +
-      '. Durasi: ' + durasi +
-      '. Buat hook 3 detik pertama, urutan adegan, arahan visual, ' +
-      'dialog atau voice-over Bahasa Indonesia, teks layar, CTA, caption, dan hashtag. ' +
-      'Jaga agar durasi sesuai permintaan. Jangan mengarang klaim produk, harga, ' +
-      'testimoni, atau manfaat yang tidak diberikan pengguna. ' +
-      'Hasil harus siap digunakan untuk produksi video TikTok.'
+      'Bertindaklah sebagai sutradara iklan UGC TikTok profesional Indonesia. ' +
+      'Buat paket produksi video promosi untuk produk: ' + produk + '. ' +
+      'Keunggulan yang benar-benar diberikan pengguna: ' +
+      (keunggulan || 'Tidak disebutkan') + '. ' +
+      'Durasi total video: ' + durasi + '. Format vertikal 9:16, realistis, HD. ' +
+
+      'Susun hasil dengan bagian berikut: ' +
+      '1. KONSEP IKLAN DAN TARGET AUDIENS. ' +
+      '2. HOOK 3 DETIK PERTAMA. ' +
+      '3. STORYBOARD PER ADEGAN lengkap dengan durasi, visual, gerakan kamera, dan teks layar. ' +
+      '4. PROMPT MUSE AI PER ADEGAN, setiap prompt siap salin, bahasa Indonesia, detail, realistis, dan menjaga konsistensi produk. ' +
+      '5. DIALOG DAN VOICE OVER bahasa Indonesia yang sesuai durasi. ' +
+      '6. CTA PEMESANAN melalui WhatsApp atau chat, jangan mengarang nomor telepon. ' +
+      '7. CAPTION TIKTOK. ' +
+      '8. HASHTAG yang relevan. ' +
+
+      'Pastikan jumlah durasi seluruh adegan sesuai durasi yang diminta. ' +
+      'Jangan mengarang harga, testimoni, nomor kontak, sertifikasi, atau manfaat produk. ' +
+      'Jangan mengubah keunggulan yang diberikan pengguna. ' +
+      'Buat hasil praktis, detail, dan siap diproduksi.'
     );
 
     output.value = hasil;
@@ -405,6 +416,7 @@ async function generateUGC() {
     output.value = 'Gagal membuat iklan: ' + error.message;
   }
 }
+
 
 async function copyUGC() {
   const output = document.getElementById('ugcResult');
